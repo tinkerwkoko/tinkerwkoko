@@ -1,0 +1,42 @@
+<svg width="460" height="165" viewBox="0 0 460 165" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages">
+  <rect x="0.5" y="0.5" width="459" height="164" rx="8" fill="#17121A" stroke="#2D2233" stroke-opacity="0.7" />
+  <text x="25" y="34" fill="#E8AFC5" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="600">Most Used Languages</text>
+
+  <!-- Pink-shaded segmented progress bar (width = 410) -->
+  <defs>
+    <clipPath id="barClip">
+      <rect x="25" y="50" width="410" height="10" rx="5" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#barClip)">
+    <rect x="25" y="50" width="362.6" height="10" fill="#F2B8CE" />
+    <rect x="387.6" y="50" width="17.9" height="10" fill="#DE7EA4" />
+    <rect x="405.5" y="50" width="13.0" height="10" fill="#C15B88" />
+    <rect x="418.5" y="50" width="9.1" height="10" fill="#9A436C" />
+    <rect x="427.6" y="50" width="3.8" height="10" fill="#E3C2B4" />
+    <rect x="431.4" y="50" width="3.6" height="10" fill="#733152" />
+  </g>
+
+  <!-- Two-column legend -->
+  <g font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" fill="#F5E8EF">
+    <!-- Left column -->
+    <circle cx="31" cy="84" r="5" fill="#F2B8CE" />
+    <text x="44" y="88">TypeScript <tspan fill="#B99AAA">88.44%</tspan></text>
+
+    <circle cx="31" cy="110" r="5" fill="#C15B88" />
+    <text x="44" y="114">CSS <tspan fill="#B99AAA">3.18%</tspan></text>
+
+    <circle cx="31" cy="136" r="5" fill="#E3C2B4" />
+    <text x="44" y="140">HTML <tspan fill="#B99AAA">0.91%</tspan></text>
+
+    <!-- Right column -->
+    <circle cx="245" cy="84" r="5" fill="#DE7EA4" />
+    <text x="258" y="88">C <tspan fill="#B99AAA">4.37%</tspan></text>
+
+    <circle cx="245" cy="110" r="5" fill="#9A436C" />
+    <text x="258" y="114">PLpgSQL <tspan fill="#B99AAA">2.22%</tspan></text>
+
+    <circle cx="245" cy="136" r="5" fill="#733152" />
+    <text x="258" y="140">Python <tspan fill="#B99AAA">0.88%</tspan></text>
+  </g>
+</svg>

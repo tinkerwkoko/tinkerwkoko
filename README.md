@@ -56,43 +56,51 @@ I lead product discovery and strategy, translate user and business problems into
 
 ---
 
-### Featured Projects
+### Selected Projects
 
 <table>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://acadhub.study">
+        <img src="./assets/acadhub.png" width="100%" alt="AcadHub homepage preview" />
+      </a>
+      <br /><br />
       <a href="https://github.com/tinkerwkoko/acadhub"><strong>AcadHub</strong></a> &nbsp;·&nbsp; <a href="https://acadhub.study"><code>acadhub.study</code></a><br />
-      <sub>Calm, structured full-stack study platform designed around university course delivery, materials, and student workflows.</sub><br /><br />
-      <code>TypeScript Monorepo</code> <code>Supabase + RLS</code> <code>Vitest</code>
+      <sub><em>Technical PM &amp; Full-Stack · EdTech</em></sub><br />
+      <sub>Structured university study platform combining past questions, syllabus-grounded quizzes, and course-matched study pods.</sub><br /><br />
+      <code>TypeScript</code> <code>Supabase + RLS</code> <code>Vitest</code>
     </td>
     <td width="50%" valign="top">
+      <a href="https://dear-padi.dear-padi.workers.dev">
+        <img src="./assets/dearpadi.png" width="100%" alt="Dear Padi homepage preview" />
+      </a>
+      <br /><br />
       <a href="https://github.com/tinkerwkoko/dearpadi"><strong>Dear Padi</strong></a> &nbsp;·&nbsp; <a href="https://dear-padi.dear-padi.workers.dev"><code>Live Demo</code></a><br />
-      <sub>Anonymous, Nigeria-only 1-on-1 text chat running on sharded edge rooms with zero stored messages.</sub><br /><br />
+      <sub><em>Product &amp; Edge Systems · Consumer Web</em></sub><br />
+      <sub>Anonymous, Nigeria-only 1-on-1 text chat built on sharded edge rooms with zero stored messages and culture-prompt unlock.</sub><br /><br />
       <code>React</code> <code>TypeScript</code> <code>Cloudflare Workers</code> <code>Durable Objects</code>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://toodles-studio.vercel.app">
+        <img src="./assets/toodles.png" width="100%" alt="Toodles Studio homepage preview" />
+      </a>
+      <br /><br />
       <a href="https://github.com/tinkerwkoko/Toodles-studio"><strong>Toodles Studio</strong></a> &nbsp;·&nbsp; <a href="https://toodles-studio.vercel.app"><code>Live Demo</code></a><br />
-      <sub>Local-first productivity planner featuring drag-and-drop Kanban boards, diary, mood &amp; habit tracking, and tested Firestore rules.</sub><br /><br />
+      <sub><em>Consumer Product &amp; Frontend · Productivity</em></sub><br />
+      <sub>Calm, local-first planner combining tasks, drag-and-drop Kanban boards, diary pages, mood and habit tracking, and tested Firestore rules.</sub><br /><br />
       <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Tailwind</code> <code>Firebase</code>
     </td>
     <td width="50%" valign="top">
+      <a href="https://aether-eight-vert.vercel.app">
+        <img src="./assets/aether.png" width="100%" alt="Aether homepage preview" />
+      </a>
+      <br /><br />
       <a href="https://github.com/tinkerwkoko/aether"><strong>Aether</strong></a> &nbsp;·&nbsp; <a href="https://aether-eight-vert.vercel.app"><code>Live Demo</code></a><br />
-      <sub>Curated lifestyle e-commerce storefront with full authentication, catalogue, cart, and transactional email flows.</sub><br /><br />
+      <sub><em>E-Commerce Product &amp; Full-Stack · Commerce</em></sub><br />
+      <sub>Curated lifestyle storefront covering editorial discovery, catalogue browsing, cart flows, user accounts, and transactional email.</sub><br /><br />
       <code>Next.js</code> <code>TypeScript</code> <code>Tailwind v4</code> <code>Supabase</code> <code>Resend</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/tinkerwkoko/habit-tracker"><strong>Habit Tracker PWA</strong></a> &nbsp;·&nbsp; <a href="https://habit-tracker-brown-rho.vercel.app"><code>Live Demo</code></a><br />
-      <sub>Mobile-first, offline-capable Progressive Web App implemented from a Technical Requirements Document with full automated tests.</sub><br /><br />
-      <code>Next.js</code> <code>TypeScript</code> <code>Tailwind</code> <code>Vitest</code> <code>Playwright</code>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/tinkerwkoko/Koko-V1"><strong>Kosiso's Archive</strong></a> &nbsp;·&nbsp; <a href="https://kosiso.site"><code>kosiso.site</code></a><br />
-      <sub>Editorial portfolio housing Technical PM case studies across SkillSift, PriceX, Emerj StoryTime, and B2B consulting engagements.</sub><br /><br />
-      <code>React</code> <code>TypeScript</code> <code>Express</code> <code>Motion</code> <code>Resend</code>
     </td>
   </tr>
 </table>
@@ -115,33 +123,33 @@ I lead product discovery and strategy, translate user and business problems into
 
 <table>
   <tr>
-    <td width="26%"><strong>Product &amp; Collaboration</strong></td>
+    <td width="24%"><strong>Product &amp; Collaboration</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=notion,figma&theme=dark" height="38" alt="Notion, Figma" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" height="38" alt="Jira" title="Jira" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg" height="38" alt="Google Workspace" title="Google Workspace" />
+      <img src="https://img.shields.io/badge/Jira-17121A?style=flat-square&logo=jira&logoColor=2684FF" height="26" alt="Jira" />&nbsp;<img src="https://img.shields.io/badge/ClickUp-17121A?style=flat-square&logo=clickup&logoColor=7B68EE" height="26" alt="ClickUp" />&nbsp;<img src="https://img.shields.io/badge/Notion-17121A?style=flat-square&logo=notion&logoColor=FFF0F5" height="26" alt="Notion" />&nbsp;<img src="https://img.shields.io/badge/Figma-17121A?style=flat-square&logo=figma&logoColor=F24E1E" height="26" alt="Figma" />&nbsp;<img src="https://img.shields.io/badge/FigJam-17121A?style=flat-square&logo=figma&logoColor=A259FF" height="26" alt="FigJam" />&nbsp;<img src="https://img.shields.io/badge/Miro-17121A?style=flat-square&logo=miro&logoColor=FFD02F" height="26" alt="Miro" />&nbsp;<img src="https://img.shields.io/badge/Visio-17121A?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI0U4QUZDNSI+PHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxwYXRoIGQ9Ik01LjUgOC41bDIuNSA3IDIuNS03IiBzdHJva2U9IiMxNzEyMUEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMTYiIHk9IjYiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIHJ4PSIxIi8+PHJlY3QgeD0iMTYiIHk9IjE0IiB3aWR0aD0iNiIgaGVpZ2h0PSI0IiByeD0iMSIvPjxwYXRoIGQ9Ik0xNCAxMmg1djIiIHN0cm9rZT0iI0U4QUZDNSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz48L3N2Zz4=" height="26" alt="Visio" />&nbsp;<img src="https://img.shields.io/badge/Google_Workspace-17121A?style=flat-square&logo=google&logoColor=4285F4" height="26" alt="Google Workspace" />
     </td>
   </tr>
   <tr>
     <td><strong>Product Analytics &amp; Data</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=py,postgres,mysql&theme=dark" height="38" alt="Python, PostgreSQL, MySQL" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" height="38" alt="SQL" title="SQL" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/microsoft/PowerBI-Icons@main/SVG/Power-BI.svg" height="38" alt="Power BI" title="Power BI" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons@master/icons/file_type_excel.svg" height="38" alt="Excel" title="Excel" />
+      <img src="https://img.shields.io/badge/SQL-17121A?style=flat-square&logo=sqlite&logoColor=64B5F6" height="26" alt="SQL" />&nbsp;<img src="https://img.shields.io/badge/Python-17121A?style=flat-square&logo=python&logoColor=3776AB" height="26" alt="Python" />&nbsp;<img src="https://img.shields.io/badge/Power_BI-17121A?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI0YyQzgxMSI+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIHJ4PSIxIi8+PHJlY3QgeD0iMTAiIHk9IjkiIHdpZHRoPSI0IiBoZWlnaHQ9IjEyIiByeD0iMSIvPjxyZWN0IHg9IjE3IiB5PSI0IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNyIgcng9IjEiLz48L3N2Zz4=" height="26" alt="Power BI" />&nbsp;<img src="https://img.shields.io/badge/Excel-17121A?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMiIgeT0iMyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0iIzIxNzM0NiIvPjxwYXRoIGQ9Ik03IDhsNSA4TTEyIDhsLTUgOCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMTUiIHk9IjciIHdpZHRoPSI0IiBoZWlnaHQ9IjIuNSIgZmlsbD0iI0E1RDZCNyIvPjxyZWN0IHg9IjE1IiB5PSIxMSIgd2lkdGg9IjQiIGhlaWdodD0iMi41IiBmaWxsPSIjQTVENkI3Ii8+PHJlY3QgeD0iMTUiIHk9IjE1IiB3aWR0aD0iNCIgaGVpZ2h0PSIyLjUiIGZpbGw9IiNBNUQ2QjciLz48L3N2Zz4=" height="26" alt="Excel" />&nbsp;<img src="https://img.shields.io/badge/PostgreSQL-17121A?style=flat-square&logo=postgresql&logoColor=4169E1" height="26" alt="PostgreSQL" />&nbsp;<img src="https://img.shields.io/badge/MySQL-17121A?style=flat-square&logo=mysql&logoColor=4479A1" height="26" alt="MySQL" />
     </td>
   </tr>
   <tr>
     <td><strong>Languages</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=ts,js,py,c,bash,html,css&theme=dark" height="38" alt="TypeScript, JavaScript, Python, C, Bash, HTML, CSS" />
+      <img src="https://img.shields.io/badge/TypeScript-17121A?style=flat-square&logo=typescript&logoColor=3178C6" height="26" alt="TypeScript" />&nbsp;<img src="https://img.shields.io/badge/JavaScript-17121A?style=flat-square&logo=javascript&logoColor=F7DF1E" height="26" alt="JavaScript" />&nbsp;<img src="https://img.shields.io/badge/Python-17121A?style=flat-square&logo=python&logoColor=3776AB" height="26" alt="Python" />&nbsp;<img src="https://img.shields.io/badge/C-17121A?style=flat-square&logo=c&logoColor=A8B9CC" height="26" alt="C" />&nbsp;<img src="https://img.shields.io/badge/Bash-17121A?style=flat-square&logo=gnubash&logoColor=4EAA25" height="26" alt="Bash" />&nbsp;<img src="https://img.shields.io/badge/HTML5-17121A?style=flat-square&logo=html5&logoColor=E34F26" height="26" alt="HTML5" />&nbsp;<img src="https://img.shields.io/badge/CSS3-17121A?style=flat-square&logo=css&logoColor=663399" height="26" alt="CSS3" />
     </td>
   </tr>
   <tr>
     <td><strong>Frontend &amp; Backend</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=react,nextjs,vite,tailwind,nodejs,express&theme=dark" height="38" alt="React, Next.js, Vite, Tailwind CSS, Node.js, Express" />
+      <img src="https://img.shields.io/badge/React-17121A?style=flat-square&logo=react&logoColor=61DAFB" height="26" alt="React" />&nbsp;<img src="https://img.shields.io/badge/Next.js-17121A?style=flat-square&logo=nextdotjs&logoColor=FFF0F5" height="26" alt="Next.js" />&nbsp;<img src="https://img.shields.io/badge/Vite-17121A?style=flat-square&logo=vite&logoColor=646CFF" height="26" alt="Vite" />&nbsp;<img src="https://img.shields.io/badge/Tailwind_CSS-17121A?style=flat-square&logo=tailwindcss&logoColor=06B6D4" height="26" alt="Tailwind CSS" />&nbsp;<img src="https://img.shields.io/badge/Node.js-17121A?style=flat-square&logo=nodedotjs&logoColor=5FA04E" height="26" alt="Node.js" />&nbsp;<img src="https://img.shields.io/badge/Express-17121A?style=flat-square&logo=express&logoColor=FFF0F5" height="26" alt="Express" />
     </td>
   </tr>
   <tr>
     <td><strong>Testing, Cloud &amp; Infra</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=vitest,bun,git,github,githubactions,vercel,linux,vscode,cloudflare,supabase,firebase,docker&theme=dark" height="38" alt="Vitest, Bun, Git, GitHub, GitHub Actions, Vercel, Linux, VS Code, Cloudflare, Supabase, Firebase, Docker" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" height="38" alt="Playwright" title="Playwright" />
+      <img src="https://img.shields.io/badge/Vitest-17121A?style=flat-square&logo=vitest&logoColor=6E9F18" height="26" alt="Vitest" />&nbsp;<img src="https://img.shields.io/badge/Playwright-17121A?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgNmM0LTIgOC0xIDEwIDItMSA2LTUgMTAtMTAgOS0yLTMtMi03IDAtMTF6IiBmaWxsPSIjMkVBRDMzIi8+PHBhdGggZD0iTTExIDdjNC0yIDgtMSAxMCAyLTEgNi01IDEwLTEwIDktMi0zLTItNyAwLTExeiIgZmlsbD0iI0UyNTc0QyIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iMTEuNSIgcj0iMS4yIiBmaWxsPSIjRkZGIi8+PGNpcmNsZSBjeD0iMTguMiIgY3k9IjExIiByPSIxLjIiIGZpbGw9IiNGRkYiLz48cGF0aCBkPSJNMTQuNSAxNC41cTIgMS44IDQgMCIgc3Ryb2tlPSIjRkZGIiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+" height="26" alt="Playwright" />&nbsp;<img src="https://img.shields.io/badge/Bun-17121A?style=flat-square&logo=bun&logoColor=FBF0DF" height="26" alt="Bun" />&nbsp;<img src="https://img.shields.io/badge/Cloudflare-17121A?style=flat-square&logo=cloudflare&logoColor=F38020" height="26" alt="Cloudflare" />&nbsp;<img src="https://img.shields.io/badge/Supabase-17121A?style=flat-square&logo=supabase&logoColor=3FCF8E" height="26" alt="Supabase" />&nbsp;<img src="https://img.shields.io/badge/Firebase-17121A?style=flat-square&logo=firebase&logoColor=FFCA28" height="26" alt="Firebase" />&nbsp;<img src="https://img.shields.io/badge/Vercel-17121A?style=flat-square&logo=vercel&logoColor=FFF0F5" height="26" alt="Vercel" />&nbsp;<img src="https://img.shields.io/badge/Docker-17121A?style=flat-square&logo=docker&logoColor=2496ED" height="26" alt="Docker" />&nbsp;<img src="https://img.shields.io/badge/Git-17121A?style=flat-square&logo=git&logoColor=F05032" height="26" alt="Git" />&nbsp;<img src="https://img.shields.io/badge/GitHub-17121A?style=flat-square&logo=github&logoColor=FFF0F5" height="26" alt="GitHub" />&nbsp;<img src="https://img.shields.io/badge/GitHub_Actions-17121A?style=flat-square&logo=githubactions&logoColor=2088FF" height="26" alt="GitHub Actions" />&nbsp;<img src="https://img.shields.io/badge/Linux-17121A?style=flat-square&logo=linux&logoColor=FCC624" height="26" alt="Linux" />&nbsp;<img src="https://img.shields.io/badge/VS_Code-17121A?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwN0FDQyI+PHBhdGggZD0iTTE3LjUgMkw5IDEwLjIgNC41IDYuOCAyLjUgOHY4bDIgMS4yTDkgMTMuOCAxNy41IDIyIDIxLjUgMjBWNGwtNC0yem0wIDUuM3Y5LjRMMTIgMTJsNS41LTQuN3oiLz48L3N2Zz4=" height="26" alt="VS Code" />
     </td>
   </tr>
 </table>
@@ -163,9 +171,9 @@ I lead product discovery and strategy, translate user and business problems into
   <img width="92%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=tinkerwkoko&theme=omni" alt="tinkerwkoko GitHub contribution activity" />
 </p>
 
-<!-- Most Used Languages -->
+<!-- Most Used Languages (Pink & Shades of Pink) -->
 <p>
-  <img width="46%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=tinkerwkoko&layout=compact&hide_border=true&bg_color=17121A&title_color=E8AFC5&text_color=F5E8EF" alt="tinkerwkoko most used languages" />
+  <img width="50%" src="./assets/top-langs-pink.svg" alt="tinkerwkoko most used languages" />
 </p>
 
 </div>
