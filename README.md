@@ -1,11 +1,21 @@
+<!--
+  PROFILE README — tinkerwkoko
+  Aesthetic: Dark coquette · Deep plum · Blush pink · Dusty rose · Champagne gold
+-->
+
 <div align="center">
 
-<!-- Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:2B1D1E,100:E6B450&height=200&section=header&text=Hi%20%F0%9F%91%8B%20I'm%20Kosiso&fontSize=44&fontColor=FCF9EF&fontAlignY=38&desc=Turning%20complex%20problems%20into%20systems%20and%20solutions%20that%20endure.&descSize=15&descAlignY=62&descColor=E6B450" width="100%" alt="Kosiso Amamchukwu — GitHub Profile Banner" />
+<!-- Header Banner (Pinkish Dark-Coquette Wave) -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,42:3B2638,76:8E526D,100:D99BB3&height=205&section=header&text=Hi%2C%20I'm%20Kosiso&fontSize=44&fontColor=FFF0F5&fontAlignY=38&desc=Turning%20product%20problems%20into%20clear%20priorities%2C%20thoughtful%20solutions%20and%20measurable%20outcomes.&descSize=14&descAlignY=62&descColor=F5D0DE" width="100%" alt="Hi, I'm Kosiso — GitHub Profile Banner" />
+
+<!-- Winking Cat GIF -->
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="88" alt="Winking cat" />
+
+<br />
 
 <!-- Animated Role Subtitle -->
 <a href="https://kosiso.site">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=3200&pause=1000&color=E6B450&center=true&vCenter=true&width=720&lines=Software+Engineer+%E2%80%A2+Full-Stack+%26+Edge+Systems;Data+Science+%26+Computational+Neuroscience;Technical+%26+AI+Product+Manager" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=1000&color=E8AFC5&center=true&vCenter=true&width=760&lines=Technical+Product+Manager+%E2%80%A2+Strategy+%26+Delivery;Product+Analytics+%E2%80%A2+Metrics%2C+Funnels+%26+User+Behaviour;Software+Engineering+%E2%80%A2+Full-Stack%2C+APIs+%26+Edge+Systems" alt="Technical Product Manager · Product Analytics · Software Engineering" />
 </a>
 
 <br />
@@ -13,19 +23,21 @@
 <!-- Socials & Live Metrics -->
 <p>
   <a href="https://kosiso.site" target="_blank">
-    <img src="https://img.shields.io/badge/Portfolio-kosiso.site-E6B450?style=for-the-badge&logo=vercel&logoColor=0D1117&labelColor=161B22" alt="Portfolio" />
+    <img src="https://img.shields.io/badge/Portfolio-kosiso.site-E8AFC5?style=for-the-badge&logo=vercel&logoColor=17121A&labelColor=17121A" alt="Portfolio" />
   </a>
-  <a href="https://www.linkedin.com/in/kosisoamamchukwu/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-Kosiso-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=161B22" alt="LinkedIn" />
+  <a href="YOUR_LINKEDIN_URL" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-Kosiso-C58BA5?style=for-the-badge&logoColor=FFF0F5&labelColor=17121A" alt="LinkedIn" />
   </a>
   <a href="mailto:kosiamamchukwu@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Say%20Hello-D47282?style=for-the-badge&logo=gmail&logoColor=white&labelColor=161B22" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-Say%20Hello-D69AB4?style=for-the-badge&logo=gmail&logoColor=FFF0F5&labelColor=17121A" alt="Email" />
   </a>
   <a href="https://github.com/tinkerwkoko?tab=followers">
-    <img src="https://img.shields.io/github/followers/tinkerwkoko?style=for-the-badge&logo=github&logoColor=FCF9EF&color=E6B450&labelColor=161B22" alt="GitHub Followers" />
+    <img src="https://img.shields.io/github/followers/tinkerwkoko?style=for-the-badge&logo=github&logoColor=FFF0F5&color=D9B5A7&labelColor=17121A" alt="GitHub Followers" />
   </a>
-  <img src="https://komarev.com/ghpvc/?username=tinkerwkoko&style=for-the-badge&color=E6B450&labelColor=161B22&label=PROFILE+VIEWS" alt="Profile Views" />
+  <img src="https://komarev.com/ghpvc/?username=tinkerwkoko&style=for-the-badge&color=E8AFC5&labelColor=17121A&label=PROFILE+VIEWS" alt="Profile Views" />
 </p>
+
+✧･ﾟ: *✧･ﾟ:* 　　 *:･ﾟ✧*:･ﾟ✧
 
 </div>
 
@@ -33,118 +45,127 @@
 
 ### 🦋 About Me
 
-I'm **Kosiso Amamchukwu** (`Ko`) — a **Software Engineer**, **Technical & AI Product Manager**, and **Data Science & Computational Neuroscience** builder. I sit at the intersection of engineering, data, and product strategy: shipping full-stack & edge web applications, running seeded reinforcement learning & Bayesian experiments, and guiding cross-functional teams across Africa, Europe, the UK, and North America.
+I'm **Kosiso Amamchukwu**, a **Technical Product Manager** with a background in **Software Engineering** and a sharp focus on **Product Analytics**.
 
-- 🔭 **Currently building** [**AcadHub**](https://github.com/tinkerwkoko/acadhub) (`acadhub.study`) — a calm, structured study platform for university students — and [**Dear Padi**](https://github.com/tinkerwkoko/dearpadi), an anonymous edge chat on Cloudflare Workers Durable Objects.
-- 🧠 **Exploring & researching** decision-making under uncertainty, reinforcement learning, bandits, Bayesian belief tracking ([`decision-making`](https://github.com/tinkerwkoko/decision-making)), and applied ML / GenAI ([`Dataraflow-projects`](https://github.com/tinkerwkoko/Dataraflow-projects)).
-- 🧭 **Product & AI leadership** — turning business priorities into technical specs, rapid AI prototypes, and shipped products ([explore my full archive & case studies](https://kosiso.site)).
-- 🤝 **Open to collaborating** on full-stack TypeScript/Python systems, edge & local-first apps, AI products, and computational neuroscience projects.
-- 📫 **Reach me** at [kosiamamchukwu@gmail.com](mailto:kosiamamchukwu@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kosisoamamchukwu/) · [kosiso.site](https://kosiso.site)
+I lead product discovery and strategy, translate user and business problems into clear requirements, prioritise roadmaps, and coordinate execution across engineering, design, and business teams. I pair hands-on engineering fluency with product analytics — tracking funnels, retention, KPIs, and user behaviour to measure what works and guide what ships next.
+
+- **Technical Product Management:** Product discovery, strategy, PRDs and technical specifications, roadmap prioritisation, and cross-functional delivery.
+- **Product Analytics:** KPI frameworks, funnel and retention analysis, user-behaviour tracking, cohort reporting, and data-informed product decisions with SQL, Python, Power BI, and Excel.
+- **Software Engineering:** Full-stack web applications, APIs, edge and database architecture, automated testing, and hands-on technical collaboration.
+- **Working Style:** Structured, cross-functional, analytical, and outcome-oriented.
 
 ---
 
-### 🚀 Featured Projects
+### Featured Projects
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/tinkerwkoko/acadhub"><strong>📚 AcadHub</strong></a> &nbsp;·&nbsp; <a href="https://acadhub.study"><code>acadhub.study</code></a><br />
-      <sub>A calm, structured full-stack study platform designed around university course delivery and student workflows.</sub><br /><br />
+      <a href="https://github.com/tinkerwkoko/acadhub"><strong>AcadHub</strong></a> &nbsp;·&nbsp; <a href="https://acadhub.study"><code>acadhub.study</code></a><br />
+      <sub>Calm, structured full-stack study platform designed around university course delivery, materials, and student workflows.</sub><br /><br />
       <code>TypeScript Monorepo</code> <code>Supabase + RLS</code> <code>Vitest</code>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/tinkerwkoko/dearpadi"><strong>💬 Dear Padi</strong></a> &nbsp;·&nbsp; <a href="https://dear-padi.dear-padi.workers.dev"><code>Live Demo</code></a><br />
+      <a href="https://github.com/tinkerwkoko/dearpadi"><strong>Dear Padi</strong></a> &nbsp;·&nbsp; <a href="https://dear-padi.dear-padi.workers.dev"><code>Live Demo</code></a><br />
       <sub>Anonymous, Nigeria-only 1-on-1 text chat running on sharded edge rooms with zero stored messages.</sub><br /><br />
       <code>React</code> <code>TypeScript</code> <code>Cloudflare Workers</code> <code>Durable Objects</code>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/tinkerwkoko/decision-making"><strong>🧠 Decision-Making Under Uncertainty</strong></a><br />
-      <sub>Research toolkit & interactive Streamlit lab comparing bandits, dynamic programming, RL, evolutionary search, and Bayesian tracking with 95% CIs.</sub><br /><br />
-      <code>Python</code> <code>Streamlit</code> <code>Pandas</code> <code>Altair</code> <code>Matplotlib</code>
+      <a href="https://github.com/tinkerwkoko/Toodles-studio"><strong>Toodles Studio</strong></a> &nbsp;·&nbsp; <a href="https://toodles-studio.vercel.app"><code>Live Demo</code></a><br />
+      <sub>Local-first productivity planner featuring drag-and-drop Kanban boards, diary, mood &amp; habit tracking, and tested Firestore rules.</sub><br /><br />
+      <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Tailwind</code> <code>Firebase</code>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/tinkerwkoko/Toodles-studio"><strong>📝 Toodles Studio</strong></a> &nbsp;·&nbsp; <a href="https://toodles-studio.vercel.app"><code>Live Demo</code></a><br />
-      <sub>Cozy, local-first productivity planner featuring drag-and-drop Kanban boards, diary, mood & habit tracking, and tested Firestore rules.</sub><br /><br />
-      <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Tailwind</code> <code>Firebase</code>
+      <a href="https://github.com/tinkerwkoko/aether"><strong>Aether</strong></a> &nbsp;·&nbsp; <a href="https://aether-eight-vert.vercel.app"><code>Live Demo</code></a><br />
+      <sub>Curated lifestyle e-commerce storefront with full authentication, catalogue, cart, and transactional email flows.</sub><br /><br />
+      <code>Next.js</code> <code>TypeScript</code> <code>Tailwind v4</code> <code>Supabase</code> <code>Resend</code>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/tinkerwkoko/aether"><strong>✨ Aether</strong></a> &nbsp;·&nbsp; <a href="https://aether-eight-vert.vercel.app"><code>Live Demo</code></a><br />
-      <sub>Curated lifestyle e-commerce storefront with full authentication, catalogue, cart, and transactional email flows.</sub><br /><br />
-      <code>Next.js</code> <code>TypeScript</code> <code>Tailwind v4</code> <code>Supabase</code> <code>Resend</code>
+      <a href="https://github.com/tinkerwkoko/habit-tracker"><strong>Habit Tracker PWA</strong></a> &nbsp;·&nbsp; <a href="https://habit-tracker-brown-rho.vercel.app"><code>Live Demo</code></a><br />
+      <sub>Mobile-first, offline-capable Progressive Web App implemented from a Technical Requirements Document with full automated tests.</sub><br /><br />
+      <code>Next.js</code> <code>TypeScript</code> <code>Tailwind</code> <code>Vitest</code> <code>Playwright</code>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/tinkerwkoko/job-finder"><strong>🤖 AI Job Finder</strong></a><br />
-      <sub>Automated job discovery pipeline with AI-assisted role scoring, Telegram bot notifications, and Google Sheets sync.</sub><br /><br />
-      <code>Python</code> <code>BeautifulSoup</code> <code>Google Sheets API</code> <code>Telegram Bot</code>
+      <a href="https://github.com/tinkerwkoko/Koko-V1"><strong>Kosiso's Archive</strong></a> &nbsp;·&nbsp; <a href="https://kosiso.site"><code>kosiso.site</code></a><br />
+      <sub>Editorial portfolio housing Technical PM case studies across SkillSift, PriceX, Emerj StoryTime, and B2B consulting engagements.</sub><br /><br />
+      <code>React</code> <code>TypeScript</code> <code>Express</code> <code>Motion</code> <code>Resend</code>
     </td>
   </tr>
 </table>
 
 <details>
-  <summary><strong>More shipped builds &amp; CS foundations</strong></summary>
+  <summary><strong>More product &amp; engineering repositories</strong></summary>
   <br />
 
-  - **[Kosiso's Archive (`Koko-V1`)](https://github.com/tinkerwkoko/Koko-V1)** — Editorial archive portfolio & technical PM showcase ([`kosiso.site`](https://kosiso.site)) built with React, Express, Motion, Resend & Google GenAI.
-  - **[Habit Tracker PWA](https://github.com/tinkerwkoko/habit-tracker)** — Offline-first Progressive Web App ([Live](https://habit-tracker-brown-rho.vercel.app)) backed by Vitest unit tests & Playwright E2E coverage.
-  - **[Dataraflow Projects](https://github.com/tinkerwkoko/Dataraflow-projects)** — Applied Data Science, Machine Learning & Generative AI notebooks and weekly builds.
-  - **[ALX Systems & Low-Level Engineering](https://github.com/tinkerwkoko/alx-low_level_programming)** — C systems programming, custom [`printf`](https://github.com/tinkerwkoko/printf), [`simple_shell`](https://github.com/tinkerwkoko/simple_shell), and Linux/DevOps scripting.
+- **[PriceX Prototype](https://github.com/tinkerwkoko/PriceX-Prototype)** — Interactive product prototype for merchant e-commerce workflows.
+- **[Job Finder](https://github.com/tinkerwkoko/job-finder)** — Automated job-discovery workflow with role matching, Google Sheets sync, and Telegram notifications (`Python` · `Google Sheets API`).
+- **[Cadence](https://github.com/tinkerwkoko/cadence)** — Next.js and TypeScript web application.
+- **[PM-task4A](https://github.com/tinkerwkoko/PM-task4A)** — Product strategy and specification case study for personal workspace organisation.
+- **[ALX Systems &amp; C Foundations](https://github.com/tinkerwkoko/alx-low_level_programming)** — Low-level C programming, custom [`printf`](https://github.com/tinkerwkoko/printf), [`simple_shell`](https://github.com/tinkerwkoko/simple_shell), and Linux engineering.
+
 </details>
 
 ---
 
-### 🛠️ Tech Stack & Toolbox
+### Tech Stack & Toolbox
 
 <table>
   <tr>
-    <td width="28%"><strong>Languages</strong></td>
+    <td width="26%"><strong>Product &amp; Collaboration</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=ts,js,py,c,bash,html,css&theme=dark" alt="Languages: TypeScript, JavaScript, Python, C, Bash, HTML, CSS" />
+      <img src="https://skillicons.dev/icons?i=notion,figma&theme=dark" height="38" alt="Notion, Figma" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" height="38" alt="Jira" title="Jira" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg" height="38" alt="Google Workspace" title="Google Workspace" />
     </td>
   </tr>
   <tr>
-    <td><strong>Frontend &amp; Product UI</strong></td>
+    <td><strong>Product Analytics &amp; Data</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=react,nextjs,vite,tailwind,figma&theme=dark" alt="Frontend: React, Next.js, Vite, Tailwind CSS, Figma" />
+      <img src="https://skillicons.dev/icons?i=py,postgres,mysql&theme=dark" height="38" alt="Python, PostgreSQL, MySQL" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" height="38" alt="SQL" title="SQL" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/microsoft/PowerBI-Icons@main/SVG/Power-BI.svg" height="38" alt="Power BI" title="Power BI" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons@master/icons/file_type_excel.svg" height="38" alt="Excel" title="Excel" />
     </td>
   </tr>
   <tr>
-    <td><strong>Backend, Edge &amp; Data</strong></td>
+    <td><strong>Languages</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=nodejs,express,cloudflare,supabase,firebase,postgres&theme=dark" alt="Backend & Cloud: Node.js, Express, Cloudflare, Supabase, Firebase, PostgreSQL" />
+      <img src="https://skillicons.dev/icons?i=ts,js,py,c,bash,html,css&theme=dark" height="38" alt="TypeScript, JavaScript, Python, C, Bash, HTML, CSS" />
     </td>
   </tr>
   <tr>
-    <td><strong>Testing, Tooling &amp; Infra</strong></td>
+    <td><strong>Frontend &amp; Backend</strong></td>
     <td>
-      <img src="https://skillicons.dev/icons?i=vitest,bun,git,github,githubactions,vercel,linux,vscode&theme=dark" alt="Tooling: Vitest, Bun, Git, GitHub, GitHub Actions, Vercel, Linux, VS Code" />
+      <img src="https://skillicons.dev/icons?i=react,nextjs,vite,tailwind,nodejs,express&theme=dark" height="38" alt="React, Next.js, Vite, Tailwind CSS, Node.js, Express" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Testing, Cloud &amp; Infra</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=vitest,bun,git,github,githubactions,vercel,linux,vscode,cloudflare,supabase,firebase,docker&theme=dark" height="38" alt="Vitest, Bun, Git, GitHub, GitHub Actions, Vercel, Linux, VS Code, Cloudflare, Supabase, Firebase, Docker" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" height="38" alt="Playwright" title="Playwright" />
     </td>
   </tr>
 </table>
 
 ---
 
-### 📊 GitHub Analytics
+### GitHub Analytics
 
 <div align="center">
 
 <!-- Stats & Streak Side-by-Side -->
 <p>
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=tinkerwkoko&show_icons=true&hide_border=false&bg_color=161B22&border_color=30363D&title_color=E6B450&icon_color=E6B450&text_color=F0F6FC&ring_color=E6B450&count_private=true" alt="Kosiso's GitHub Stats" />
-  <img height="180" src="https://streak-stats.demolab.com?user=tinkerwkoko&background=161B22&border=30363D&stroke=30363D&ring=E6B450&fire=D47282&currStreakNum=FCF9EF&sideNums=FCF9EF&currStreakLabel=E6B450&sideLabels=E6B450&dates=8B949E" alt="Kosiso's GitHub Streak" />
+  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=tinkerwkoko&show_icons=true&hide_border=true&bg_color=17121A&title_color=E8AFC5&text_color=F5E8EF&icon_color=D69AB4&ring_color=E8AFC5" alt="tinkerwkoko GitHub stats" />
+  <img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=tinkerwkoko&hide_border=true&background=17121A&ring=E8AFC5&fire=D69AB4&currStreakLabel=E8AFC5&sideLabels=F5E8EF&dates=B99AAA&currStreakNum=FFF0F5&sideNums=FFF0F5" alt="tinkerwkoko GitHub contribution streak" />
 </p>
 
-<!-- Contribution Activity Graph & Profile Overview -->
+<!-- Contribution Activity Graph & Profile Overview (Pinkish Dark Plum — Omni Theme) -->
 <p>
-  <img width="92%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=tinkerwkoko&theme=github_dark" alt="Kosiso's GitHub Contribution Graph" />
+  <img width="92%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=tinkerwkoko&theme=omni" alt="tinkerwkoko GitHub contribution activity" />
 </p>
 
-<!-- Most Used Languages (Compact & Dark-Harmonized) -->
+<!-- Most Used Languages -->
 <p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=tinkerwkoko&layout=compact&langs_count=8&hide_border=false&bg_color=161B22&border_color=30363D&title_color=E6B450&text_color=F0F6FC" alt="Kosiso's Top Languages" />
+  <img width="46%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=tinkerwkoko&layout=compact&hide_border=true&bg_color=17121A&title_color=E8AFC5&text_color=F5E8EF" alt="tinkerwkoko most used languages" />
 </p>
 
 </div>
@@ -153,7 +174,14 @@ I'm **Kosiso Amamchukwu** (`Ko`) — a **Software Engineer**, **Technical & AI P
 
 <div align="center">
 
-<!-- Footer Wave -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:E6B450,50:2B1D1E,100:0D1117&height=110&section=footer" width="100%" alt="Footer Wave" />
+*Building with intention, learning constantly, and making room for a little magic.*
+
+**Thanks for stopping by!**
+
+✧ ˚ 　· 　　 . 　　✧　　 ˚　 ·
+
+<br />
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:D99BB3,45:8E526D,80:3B2638,100:0D1117&height=105&section=footer" width="100%" alt="Footer Wave" />
 
 </div>
