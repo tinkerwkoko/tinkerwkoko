@@ -159,7 +159,7 @@ I lead product discovery and strategy, translate user and business problems into
 <!-- Stats & Streak Side-by-Side -->
 <p>
   <img width="49%" src="https://github-readme-stats.vercel.app/api?username=tinkerwkoko&show_icons=true&hide_border=true&bg_color=17121A&title_color=E8AFC5&text_color=F5E8EF&icon_color=D69AB4&ring_color=E8AFC5" alt="tinkerwkoko GitHub stats" />
-  <img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=tinkerwkoko&hide_border=true&background=17121A&ring=E8AFC5&fire=D69AB4&currStreakLabel=E8AFC5&sideLabels=F5E8EF&dates=B99AAA&currStreakNum=FFF0F5&sideNums=FFF0F5" alt="tinkerwkoko GitHub contribution streak" />
+  <img width="49%" src="https://streak-stats.demolab.com?user=tinkerwkoko&hide_border=true&background=17121A&ring=E8AFC5&fire=D69AB4&currStreakLabel=E8AFC5&sideLabels=F5E8EF&dates=B99AAA&currStreakNum=FFF0F5&sideNums=FFF0F5" alt="tinkerwkoko GitHub contribution streak" />
 </p>
 
 <!-- Contribution Activity Graph & Profile Overview (Pinkish Dark Plum — Omni Theme) -->
