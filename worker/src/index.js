@@ -1,11 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
+// Live GitHub Analytics SVG Worker for tinkerwkoko
+// Serves /stats.svg, /streak.svg, /activity.svg, /top-langs.svg, and /health
+// Sends Cache-Control: no-cache, max-age=0 so GitHub Camo refreshes live on page reload.
 
-const USERNAME = process.env.GITHUB_USERNAME || "tinkerwkoko";
-const TOKEN = process.env.PROFILE_STATS_TOKEN || process.env.GITHUB_TOKEN || "";
-const ASSETS_DIR = path.resolve("assets");
-
-// Unified Dark Coquette Palette
 const PALETTE = {
   bg: "#17121A",
   border: "#2D2233",
@@ -17,19 +13,26 @@ const PALETTE = {
   pinks: ["#F2B8CE", "#DE7EA4", "#C15B88", "#9A436C", "#E3C2B4", "#733152"],
 };
 
-const apiHeaders = {
-  "User-Agent": "tinkerwkoko-live-stats-bot",
-  Accept: "application/vnd.github+json",
-  ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+const SVG_HEADERS = {
+  "Content-Type": "image/svg+xml; charset=utf-8",
+  "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
+  Pragma: "no-cache",
+  Expires: "0",
 };
 
-function escapeXml(str) {
+const INTERNAL_CACHE_TTL_SECONDS = 45;
+
+export function escapeXml(str) {
   return String(str)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
+}
+
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString("en-US");
 }
 
 function fmtDateShort(isoDate, includeYear = false) {
@@ -40,60 +43,32 @@ function fmtDateShort(isoDate, includeYear = false) {
   return dt.toLocaleDateString("en-US", opts);
 }
 
-function fmtNum(n) {
-  return Number(n || 0).toLocaleString("en-US");
-}
-
-async function fetchJson(url) {
-  const res = await fetch(url, { headers: apiHeaders });
-  if (!res.ok) throw new Error(`GitHub REST ${res.status} for ${url}`);
-  return res.json();
-}
-
-async function fetchGraphQL(query, variables = {}) {
+async function fetchGraphQL(token, query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: { ...apiHeaders, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+      "User-Agent": "tinkerwkoko-stats-worker",
+    },
     body: JSON.stringify({ query, variables }),
   });
-  if (!res.ok) throw new Error(`GitHub GraphQL ${res.status}`);
-  const json = await res.json();
-  if (json.errors) {
-    throw new Error(`GraphQL errors: ${JSON.stringify(json.errors)}`);
+
+  if (!res.ok) {
+    throw new Error(`GitHub GraphQL HTTP ${res.status}`);
   }
-  return json.data;
+  const payload = await res.json();
+  if (payload.errors?.length) {
+    throw new Error(payload.errors.map((e) => e.message).join("; "));
+  }
+  return payload.data;
 }
 
-// Parse GitHub's official public contribution calendar HTML for a given year (used when no token is set locally)
-async function fetchYearCalendarHtml(year) {
-  const url = `https://github.com/users/${USERNAME}/contributions?from=${year}-01-01&to=${year}-12-31`;
-  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
-  if (!res.ok) return [];
-  const html = await res.text();
-  // Map cell id -> data-date
-  const dateById = new Map();
-  for (const m of html.matchAll(/id="(contribution-day-component-\d+-\d+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/g)) {
-    dateById.set(m[1], m[2]);
-  }
-  for (const m of html.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="(contribution-day-component-\d+-\d+)"/g)) {
-    dateById.set(m[2], m[1]);
-  }
-  const days = [];
-  for (const m of html.matchAll(/for="(contribution-day-component-\d+-\d+)"[^>]*>([^<]+)</g)) {
-    const date = dateById.get(m[1]);
-    if (!date) continue;
-    const text = m[2].trim();
-    const countMatch = text.match(/^(\d+)\s+contribution/i);
-    const count = countMatch ? Number(countMatch[1]) : 0;
-    days.push({ date, count });
-  }
-  return days;
-}
-
-function computeStreaks(dayMap, createdDateIso) {
-  // Sort all unique dates ascending
+export function computeStreaks(dayEntries, createdDateIso) {
+  const dayMap = new Map(dayEntries);
   const todayIso = new Date().toISOString().slice(0, 10);
   const dates = [...dayMap.keys()].filter((d) => d <= todayIso).sort();
+
   if (dates.length === 0) {
     return {
       totalContributions: 0,
@@ -111,7 +86,6 @@ function computeStreaks(dayMap, createdDateIso) {
   let longestStreak = 0;
   let longestStart = dates[0];
   let longestEnd = dates[0];
-
   let run = 0;
   let runStart = dates[0];
   let prevDate = null;
@@ -122,7 +96,7 @@ function computeStreaks(dayMap, createdDateIso) {
     if (c > 0) {
       if (prevDate) {
         const diffDays = Math.round(
-          (Date.parse(d + "T00:00:00Z") - Date.parse(prevDate + "T00:00:00Z")) / 86400000
+          (Date.parse(`${d}T00:00:00Z`) - Date.parse(`${prevDate}T00:00:00Z`)) / 86400000
         );
         if (diffDays === 1 && run > 0) {
           run += 1;
@@ -146,9 +120,16 @@ function computeStreaks(dayMap, createdDateIso) {
     }
   }
 
-  // Current streak: walk backwards from today (if today is 0, allow yesterday as active streak end)
-  const yesterdayIso = new Date(Date.parse(todayIso + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
-  let anchor = (dayMap.get(todayIso) || 0) > 0 ? todayIso : (dayMap.get(yesterdayIso) || 0) > 0 ? yesterdayIso : null;
+  const yesterdayIso = new Date(Date.parse(`${todayIso}T00:00:00Z`) - 86400000)
+    .toISOString()
+    .slice(0, 10);
+  const anchor =
+    (dayMap.get(todayIso) || 0) > 0
+      ? todayIso
+      : (dayMap.get(yesterdayIso) || 0) > 0
+        ? yesterdayIso
+        : null;
+
   let currentStreak = 0;
   let currentStart = todayIso;
   let currentEnd = todayIso;
@@ -159,7 +140,7 @@ function computeStreaks(dayMap, createdDateIso) {
     while ((dayMap.get(cur) || 0) > 0) {
       currentStreak += 1;
       currentStart = cur;
-      cur = new Date(Date.parse(cur + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
+      cur = new Date(Date.parse(`${cur}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
     }
   }
 
@@ -176,7 +157,6 @@ function computeStreaks(dayMap, createdDateIso) {
 }
 
 function computeRank({ commits, prs, issues, stars, followers }) {
-  // Lightweight percentile-inspired rank similar to github-readme-stats
   const score = commits * 0.45 + prs * 4 + issues * 2 + stars * 8 + followers * 2;
   if (score >= 900) return { label: "S", progress: 0.96 };
   if (score >= 600) return { label: "A+", progress: 0.88 };
@@ -187,7 +167,7 @@ function computeRank({ commits, prs, issues, stars, followers }) {
   return { label: "C", progress: 0.40 };
 }
 
-async function collectStatsWithGraphQL() {
+async function fetchLiveStats(username, token) {
   const now = new Date();
   const oneYearAgo = new Date(now);
   oneYearAgo.setUTCFullYear(now.getUTCFullYear() - 1);
@@ -201,12 +181,13 @@ async function collectStatsWithGraphQL() {
         followers { totalCount }
         pullRequests { totalCount }
         issues { totalCount }
-        repositoriesContributedTo(contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
-        repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
+        repositoriesContributedTo(contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
+          totalCount
+        }
+        ownedNonFork: repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
           totalCount
           nodes {
             name
-            stargazerCount
             languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
               edges { size node { name } }
             }
@@ -231,22 +212,23 @@ async function collectStatsWithGraphQL() {
     }
   `;
 
-  const data = await fetchGraphQL(baseQuery, {
-    login: USERNAME,
+  const data = await fetchGraphQL(token, baseQuery, {
+    login: username,
     from: oneYearAgo.toISOString(),
     to: now.toISOString(),
   });
+
   const u = data.user;
+  if (!u) throw new Error(`GitHub user '${username}' not found`);
 
   const dayMap = new Map();
-  // Seed last 12 months
   for (const w of u.contributionsCollection.contributionCalendar.weeks) {
     for (const d of w.contributionDays) {
       dayMap.set(d.date, d.contributionCount);
     }
   }
 
-  // Fetch every contribution year so lifetime contributions & longest streak are 100% exact
+  // Fetch all contribution years in parallel for exact lifetime total & longest streak
   const yearQuery = `
     query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
@@ -258,34 +240,48 @@ async function collectStatsWithGraphQL() {
       }
     }
   `;
-  for (const yr of u.contributionsCollection.contributionYears) {
-    const yd = await fetchGraphQL(yearQuery, {
-      login: USERNAME,
-      from: `${yr}-01-01T00:00:00Z`,
-      to: `${yr}-12-31T23:59:59Z`,
-    });
-    for (const w of yd.user.contributionsCollection.contributionCalendar.weeks) {
+
+  const years = u.contributionsCollection.contributionYears || [];
+  const yearResults = await Promise.all(
+    years.map((yr) =>
+      fetchGraphQL(token, yearQuery, {
+        login: username,
+        from: `${yr}-01-01T00:00:00Z`,
+        to: `${yr}-12-31T23:59:59Z`,
+      })
+    )
+  );
+
+  for (const yrData of yearResults) {
+    const weeks = yrData.user?.contributionsCollection?.contributionCalendar?.weeks || [];
+    for (const w of weeks) {
       for (const d of w.contributionDays) {
         dayMap.set(d.date, d.contributionCount);
       }
     }
   }
 
-  // Stars across all public repos & language bytes across owned non-fork public repos
-  const totalStars = u.allPublicRepos.nodes.reduce((s, r) => s + (r.stargazerCount || 0), 0);
+  const totalStars = (u.allPublicRepos.nodes || []).reduce(
+    (sum, r) => sum + (r.stargazerCount || 0),
+    0
+  );
+
   const langTotals = new Map();
-  for (const repo of u.repositories.nodes) {
-    if (repo.name.toLowerCase() === USERNAME.toLowerCase()) continue;
-    for (const edge of repo.languages.edges) {
+  for (const repo of u.ownedNonFork.nodes || []) {
+    if (repo.name.toLowerCase() === username.toLowerCase()) continue;
+    for (const edge of repo.languages?.edges || []) {
       langTotals.set(edge.node.name, (langTotals.get(edge.node.name) || 0) + edge.size);
     }
   }
 
+  const dayEntries = [...dayMap.entries()];
+  const streak = computeStreaks(dayEntries, u.createdAt.slice(0, 10));
+
   return {
+    fetchedAt: now.toISOString(),
     displayName: u.name || u.login,
     login: u.login,
     createdAt: u.createdAt,
-    publicRepos: u.repositories.totalCount, // owned non-fork public repos
     allPublicRepos: u.allPublicRepos.totalCount,
     followers: u.followers.totalCount,
     totalStars,
@@ -295,77 +291,13 @@ async function collectStatsWithGraphQL() {
     totalPRs: u.pullRequests.totalCount,
     totalIssues: u.issues.totalCount,
     contributedTo: u.repositoriesContributedTo.totalCount,
-    dayMap,
-    langTotals,
+    dayEntries,
+    langEntries: [...langTotals.entries()],
+    streak,
   };
 }
 
-async function collectStatsWithoutToken() {
-  const user = await fetchJson(`https://api.github.com/users/${USERNAME}`);
-  const repos = await fetchJson(`https://api.github.com/users/${USERNAME}/repos?type=owner&per_page=100`);
-  const ownedNonFork = repos.filter((r) => !r.fork);
-  const totalStars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
-
-  // Pull language bytes (or fallback to existing top-langs-pink.svg if rate-limited)
-  const langTotals = new Map();
-  for (const repo of ownedNonFork) {
-    if (repo.name.toLowerCase() === USERNAME.toLowerCase()) continue;
-    try {
-      const langs = await fetchJson(repo.languages_url);
-      for (const [k, v] of Object.entries(langs)) {
-        if (typeof v === "number" && v > 0) langTotals.set(k, (langTotals.get(k) || 0) + v);
-      }
-    } catch {
-      break;
-    }
-  }
-
-  // Pull full multi-year contribution calendar directly from GitHub's public calendar HTML
-  const startYear = new Date(user.created_at).getUTCFullYear();
-  const endYear = new Date().getUTCFullYear();
-  const dayMap = new Map();
-  for (let yr = startYear; yr <= endYear; yr++) {
-    const days = await fetchYearCalendarHtml(yr);
-    for (const { date, count } of days) {
-      dayMap.set(date, count);
-    }
-  }
-
-  // Count last 12 months contributions from dayMap
-  const oneYearAgoIso = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
-  let lastYearContribs = 0;
-  for (const [d, c] of dayMap.entries()) {
-    if (d >= oneYearAgoIso) lastYearContribs += c;
-  }
-
-  // Search PRs & issues via public search API
-  let totalPRs = 0;
-  let totalIssues = 0;
-  try {
-    const prRes = await fetchJson(`https://api.github.com/search/issues?q=author:${USERNAME}+type:pr&per_page=1`);
-    totalPRs = prRes.total_count || 0;
-    const issRes = await fetchJson(`https://api.github.com/search/issues?q=author:${USERNAME}+type:issue&per_page=1`);
-    totalIssues = issRes.total_count || 0;
-  } catch {}
-
-  return {
-    displayName: user.name || user.login,
-    login: user.login,
-    createdAt: user.created_at,
-    publicRepos: ownedNonFork.length,
-    allPublicRepos: user.public_repos,
-    followers: user.followers || 0,
-    totalStars,
-    commitsLastYear: lastYearContribs,
-    totalPRs,
-    totalIssues,
-    contributedTo: ownedNonFork.filter((r) => r.pushed_at >= oneYearAgoIso).length,
-    dayMap,
-    langTotals,
-  };
-}
-
-function renderStatsCardSvg(stats) {
+export function renderStatsCardSvg(stats) {
   const rank = computeRank({
     commits: stats.commitsLastYear,
     prs: stats.totalPRs,
@@ -410,7 +342,7 @@ ${rowsXml}
 `;
 }
 
-function renderStreakCardSvg(streak) {
+export function renderStreakCardSvg(streak) {
   const firstLabel = fmtDateShort(streak.firstDate, true);
   const currDateLabel =
     streak.currentStreak <= 1
@@ -426,12 +358,10 @@ function renderStreakCardSvg(streak) {
   <line x1="156" y1="28" x2="156" y2="168" stroke="#36283B" stroke-width="1" />
   <line x1="311" y1="28" x2="311" y2="168" stroke="#36283B" stroke-width="1" />
 
-  <!-- Total Contributions -->
   <text x="78" y="82" text-anchor="middle" fill="${PALETTE.bright}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="28" font-weight="700">${fmtNum(streak.totalContributions)}</text>
   <text x="78" y="114" text-anchor="middle" fill="${PALETTE.text}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="13.5" font-weight="500">Total Contributions</text>
   <text x="78" y="138" text-anchor="middle" fill="${PALETTE.muted}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="11.5">${escapeXml(firstLabel)} - Present</text>
 
-  <!-- Current Streak -->
   <circle cx="233.5" cy="71" r="37" stroke="${PALETTE.title}" stroke-width="4.5" fill="none" />
   <rect x="222" y="24" width="23" height="18" fill="${PALETTE.bg}" />
   <path d="M233.5 23c2.5 3.8 5.2 6.2 5.2 10.2a5.2 5.2 0 1 1-10.4 0c0-2.1 1-4.1 2.2-5.7-.2 1.8.8 2.9 1.7 2.9 1 0 1.3-1.4 1.3-7.4Z" fill="${PALETTE.accent}" />
@@ -439,7 +369,6 @@ function renderStreakCardSvg(streak) {
   <text x="233.5" y="136" text-anchor="middle" fill="${PALETTE.title}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="13.5" font-weight="700">Current Streak</text>
   <text x="233.5" y="158" text-anchor="middle" fill="${PALETTE.muted}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="11.5">${escapeXml(currDateLabel)}</text>
 
-  <!-- Longest Streak -->
   <text x="389" y="82" text-anchor="middle" fill="${PALETTE.bright}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="28" font-weight="700">${fmtNum(streak.longestStreak)}</text>
   <text x="389" y="114" text-anchor="middle" fill="${PALETTE.text}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="13.5" font-weight="500">Longest Streak</text>
   <text x="389" y="138" text-anchor="middle" fill="${PALETTE.muted}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="11.5">${escapeXml(longestDateLabel)}</text>
@@ -447,8 +376,7 @@ function renderStreakCardSvg(streak) {
 `;
 }
 
-function renderActivityCardSvg(stats, streak) {
-  // Aggregate last 12 months into monthly buckets
+export function renderActivityCardSvg(stats) {
   const now = new Date();
   const months = [];
   for (let i = 11; i >= 0; i--) {
@@ -458,7 +386,7 @@ function renderActivityCardSvg(stats, streak) {
     months.push({ key, label, count: 0 });
   }
   const byMonth = new Map(months.map((m) => [m.key, m]));
-  for (const [date, count] of stats.dayMap.entries()) {
+  for (const [date, count] of stats.dayEntries) {
     const k = date.slice(0, 7);
     if (byMonth.has(k)) byMonth.get(k).count += count;
   }
@@ -466,7 +394,6 @@ function renderActivityCardSvg(stats, streak) {
   const maxRaw = Math.max(10, ...months.map((m) => m.count));
   const yMax = Math.ceil(maxRaw / 10) * 10;
 
-  // Chart geometry (right side of wide 760x200 card)
   const plotL = 335;
   const plotR = 710;
   const plotT = 46;
@@ -478,10 +405,8 @@ function renderActivityCardSvg(stats, streak) {
     x: plotL + (i / (months.length - 1)) * plotW,
     y: plotB - (m.count / yMax) * plotH,
     label: m.label,
-    count: m.count,
   }));
 
-  // Smooth monotone cubic path
   let linePath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[i];
@@ -491,7 +416,6 @@ function renderActivityCardSvg(stats, streak) {
   }
   const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${plotB} L ${pts[0].x.toFixed(1)} ${plotB} Z`;
 
-  // Y ticks (5 steps)
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((frac) => {
     const val = Math.round(yMax * frac);
     const y = plotB - frac * plotH;
@@ -499,7 +423,6 @@ function renderActivityCardSvg(stats, streak) {
   <text x="${plotR + 8}" y="${(y + 3.5).toFixed(1)}" fill="${PALETTE.muted}" font-family="'Segoe UI', sans-serif" font-size="10">${val}</text>`;
   });
 
-  // X labels (every 2 months)
   const xLabels = pts
     .filter((_, i) => i % 2 === 0 || i === pts.length - 1)
     .map(
@@ -521,13 +444,11 @@ function renderActivityCardSvg(stats, streak) {
     </linearGradient>
   </defs>
   <rect x="0.5" y="0.5" width="759" height="199" rx="8" fill="${PALETTE.bg}" stroke="${PALETTE.border}" stroke-opacity="0.7" />
-
-  <!-- Left Profile Summary -->
   <text x="28" y="46" fill="${PALETTE.title}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="20" font-weight="700">${escapeXml(stats.login)} (${escapeXml(stats.displayName)})</text>
 
   <g transform="translate(28, 72)" fill="${PALETTE.text}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="13.5">
     <svg width="16" height="16" viewBox="0 0 16 16"><path fill="${PALETTE.accent}" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
-    <text x="26" y="13">${fmtNum(streak.totalContributions)} Contributions on GitHub</text>
+    <text x="26" y="13">${fmtNum(stats.streak.totalContributions)} Contributions on GitHub</text>
   </g>
 
   <g transform="translate(28, 106)" fill="${PALETTE.text}" font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="13.5">
@@ -540,7 +461,6 @@ function renderActivityCardSvg(stats, streak) {
     <text x="26" y="13">Joined GitHub ${yearsAgo} ${yearsAgo === 1 ? "year" : "years"} ago</text>
   </g>
 
-  <!-- Right Pink Contribution Curve -->
   <text x="${plotR}" y="30" text-anchor="end" fill="${PALETTE.muted}" font-family="'Segoe UI', sans-serif" font-size="11.5">contributions in the last year</text>
 ${yTicks.join("\n")}
   <path d="${areaPath}" fill="url(#pinkAreaGrad)" />
@@ -552,11 +472,13 @@ ${xLabels.join("\n")}
 `;
 }
 
-function renderTopLangsSvg(langTotals) {
-  const grandTotal = [...langTotals.values()].reduce((a, b) => a + b, 0);
-  if (grandTotal === 0) return null;
+export function renderTopLangsSvg(langEntries) {
+  const grandTotal = langEntries.reduce((s, [, b]) => s + b, 0);
+  if (grandTotal === 0) {
+    return renderErrorSvg("No language data available");
+  }
 
-  const top = [...langTotals.entries()]
+  const top = [...langEntries]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6)
     .map(([name, bytes], i) => ({
@@ -610,28 +532,95 @@ ${legendItems}
 `;
 }
 
-async function main() {
-  const stats = TOKEN ? await collectStatsWithGraphQL() : await collectStatsWithoutToken();
-  const streak = computeStreaks(stats.dayMap, stats.createdAt.slice(0, 10));
-
-  fs.mkdirSync(ASSETS_DIR, { recursive: true });
-  fs.writeFileSync(path.join(ASSETS_DIR, "stats-card.svg"), renderStatsCardSvg(stats), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, "streak-card.svg"), renderStreakCardSvg(streak), "utf8");
-  fs.writeFileSync(path.join(ASSETS_DIR, "activity-card.svg"), renderActivityCardSvg(stats, streak), "utf8");
-
-  const langsSvg = renderTopLangsSvg(stats.langTotals);
-  if (langsSvg) {
-    fs.writeFileSync(path.join(ASSETS_DIR, "top-langs-pink.svg"), langsSvg, "utf8");
-  }
-
-  console.log(
-    `Updated all 4 stats SVGs for ${stats.login}: ` +
-      `totalContribs=${streak.totalContributions}, currStreak=${streak.currentStreak}, longestStreak=${streak.longestStreak}, ` +
-      `commitsLastYr=${stats.commitsLastYear}, PRs=${stats.totalPRs}, stars=${stats.totalStars}, publicRepos=${stats.allPublicRepos}`
-  );
+function renderErrorSvg(message) {
+  return `<svg width="467" height="100" viewBox="0 0 467 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Error">
+  <rect x="0.5" y="0.5" width="466" height="99" rx="8" fill="${PALETTE.bg}" stroke="${PALETTE.border}" />
+  <text x="24" y="42" fill="${PALETTE.title}" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="600">GitHub Analytics Unavailable</text>
+  <text x="24" y="66" fill="${PALETTE.muted}" font-family="'Segoe UI', sans-serif" font-size="12">${escapeXml(message)}</text>
+</svg>
+`;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+async function getStatsCached(username, token, ctx) {
+  const cache = caches.default;
+  const cacheKey = new Request(`https://internal-cache.local/stats/${encodeURIComponent(username)}`);
+  const cached = await cache.match(cacheKey);
+  if (cached) {
+    return cached.json();
+  }
+
+  const stats = await fetchLiveStats(username, token);
+  const toStore = new Response(JSON.stringify(stats), {
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": `public, max-age=${INTERNAL_CACHE_TTL_SECONDS}`,
+    },
+  });
+  ctx.waitUntil(cache.put(cacheKey, toStore));
+  return stats;
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const username = url.searchParams.get("user") || env.GITHUB_USERNAME || "tinkerwkoko";
+    const token = env.GITHUB_TOKEN;
+
+    console.log(JSON.stringify({ message: "incoming request", path: url.pathname, username }));
+
+    if (!token) {
+      console.error(JSON.stringify({ message: "missing GITHUB_TOKEN secret" }));
+      return new Response(renderErrorSvg("Set GITHUB_TOKEN secret via wrangler secret put GITHUB_TOKEN"), {
+        status: 500,
+        headers: SVG_HEADERS,
+      });
+    }
+
+    try {
+      const stats = await getStatsCached(username, token, ctx);
+
+      switch (url.pathname) {
+        case "/stats.svg":
+          return new Response(renderStatsCardSvg(stats), { headers: SVG_HEADERS });
+        case "/streak.svg":
+          return new Response(renderStreakCardSvg(stats.streak), { headers: SVG_HEADERS });
+        case "/activity.svg":
+          return new Response(renderActivityCardSvg(stats), { headers: SVG_HEADERS });
+        case "/top-langs.svg":
+          return new Response(renderTopLangsSvg(stats.langEntries), { headers: SVG_HEADERS });
+        case "/health":
+          return new Response(
+            JSON.stringify(
+              {
+                ok: true,
+                fetchedAt: stats.fetchedAt,
+                login: stats.login,
+                commitsLastYear: stats.commitsLastYear,
+                totalPRs: stats.totalPRs,
+                totalStars: stats.totalStars,
+                allPublicRepos: stats.allPublicRepos,
+                streak: stats.streak,
+              },
+              null,
+              2
+            ),
+            {
+              headers: {
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": "no-cache, no-store, max-age=0",
+              },
+            }
+          );
+        default:
+          return new Response(
+            "Endpoints: /stats.svg, /streak.svg, /activity.svg, /top-langs.svg, /health",
+            { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+          );
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(JSON.stringify({ message: "stats render failed", path: url.pathname, error: msg }));
+      return new Response(renderErrorSvg(msg), { status: 502, headers: SVG_HEADERS });
+    }
+  },
+};

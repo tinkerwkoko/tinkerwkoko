@@ -156,20 +156,20 @@ I lead product discovery and strategy, translate user and business problems into
 
 <div align="center">
 
-<!-- Stats & Streak Side-by-Side (Auto-updated via GitHub Actions) -->
+<!-- Stats & Streak Side-by-Side (Live Cloudflare Worker · max-age=0) -->
 <p>
-  <img width="49%" src="./assets/stats-card.svg" alt="tinkerwkoko GitHub stats" />
-  <img width="49%" src="./assets/streak-card.svg" alt="tinkerwkoko GitHub contribution streak" />
+  <img width="49%" src="https://tinkerwkoko-stats.dear-padi.workers.dev/stats.svg" alt="tinkerwkoko GitHub stats" />
+  <img width="49%" src="https://tinkerwkoko-stats.dear-padi.workers.dev/streak.svg" alt="tinkerwkoko GitHub contribution streak" />
 </p>
 
-<!-- Contribution Activity Graph & Profile Overview (Auto-updated via GitHub Actions) -->
+<!-- Contribution Activity Graph & Profile Overview (Live Cloudflare Worker · max-age=0) -->
 <p>
-  <img width="92%" src="./assets/activity-card.svg" alt="tinkerwkoko GitHub contribution activity" />
+  <img width="92%" src="https://tinkerwkoko-stats.dear-padi.workers.dev/activity.svg" alt="tinkerwkoko GitHub contribution activity" />
 </p>
 
-<!-- Most Used Languages (Pink & Shades of Pink — Auto-updated via GitHub Actions) -->
+<!-- Most Used Languages (Pink & Shades of Pink — Live Cloudflare Worker · max-age=0) -->
 <p>
-  <img width="50%" src="./assets/top-langs-pink.svg" alt="tinkerwkoko most used languages" />
+  <img width="50%" src="https://tinkerwkoko-stats.dear-padi.workers.dev/top-langs.svg" alt="tinkerwkoko most used languages" />
 </p>
 
 </div>

@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local `wrangler dev` testing (never commit .dev.vars)
+# Create a fine-grained or classic read-only GitHub token with public read access (or `repo` if you also want private contribution counts)
+GITHUB_TOKEN=ghp_your_token_here
