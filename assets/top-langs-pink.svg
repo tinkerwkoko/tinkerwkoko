@@ -5,25 +5,25 @@
     <clipPath id="barClip"><rect x="25" y="50" width="410" height="10" rx="5" /></clipPath>
   </defs>
   <g clip-path="url(#barClip)">
-    <rect x="25.00" y="50" width="362.60" height="10" fill="#F2B8CE" />
-    <rect x="387.60" y="50" width="17.94" height="10" fill="#DE7EA4" />
-    <rect x="405.54" y="50" width="13.05" height="10" fill="#C15B88" />
-    <rect x="418.59" y="50" width="9.09" height="10" fill="#9A436C" />
-    <rect x="427.68" y="50" width="3.72" height="10" fill="#E3C2B4" />
-    <rect x="431.40" y="50" width="3.60" height="10" fill="#733152" />
+    <rect x="25.00" y="50" width="366.27" height="10" fill="#F2B8CE" />
+    <rect x="391.27" y="50" width="15.35" height="10" fill="#DE7EA4" />
+    <rect x="406.62" y="50" width="11.16" height="10" fill="#C15B88" />
+    <rect x="417.78" y="50" width="10.79" height="10" fill="#9A436C" />
+    <rect x="428.57" y="50" width="3.25" height="10" fill="#E3C2B4" />
+    <rect x="431.82" y="50" width="3.18" height="10" fill="#733152" />
   </g>
   <g font-family="'Segoe UI', Ubuntu, -apple-system, sans-serif" font-size="12.5" fill="#F5E8EF">
     <circle cx="31" cy="84" r="5" fill="#F2B8CE" />
-    <text x="44" y="88">TypeScript <tspan fill="#B99AAA">87.81%</tspan></text>
+    <text x="44" y="88">TypeScript <tspan fill="#B99AAA">88.59%</tspan></text>
     <circle cx="245" cy="84" r="5" fill="#DE7EA4" />
-    <text x="258" y="88">C <tspan fill="#B99AAA">4.34%</tspan></text>
+    <text x="258" y="88">C <tspan fill="#B99AAA">3.71%</tspan></text>
     <circle cx="31" cy="110" r="5" fill="#C15B88" />
-    <text x="44" y="114">CSS <tspan fill="#B99AAA">3.16%</tspan></text>
+    <text x="44" y="114">CSS <tspan fill="#B99AAA">2.70%</tspan></text>
     <circle cx="245" cy="110" r="5" fill="#9A436C" />
-    <text x="258" y="114">PLpgSQL <tspan fill="#B99AAA">2.20%</tspan></text>
+    <text x="258" y="114">PLpgSQL <tspan fill="#B99AAA">2.61%</tspan></text>
     <circle cx="31" cy="136" r="5" fill="#E3C2B4" />
-    <text x="44" y="140">HTML <tspan fill="#B99AAA">0.90%</tspan></text>
+    <text x="44" y="140">JavaScript <tspan fill="#B99AAA">0.78%</tspan></text>
     <circle cx="245" cy="136" r="5" fill="#733152" />
-    <text x="258" y="140">Python <tspan fill="#B99AAA">0.87%</tspan></text>
+    <text x="258" y="140">HTML <tspan fill="#B99AAA">0.77%</tspan></text>
   </g>
 </svg>
