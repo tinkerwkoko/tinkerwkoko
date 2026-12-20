@@ -25,7 +25,7 @@
   <a href="https://kosiso.site" target="_blank">
     <img src="https://img.shields.io/badge/Portfolio-kosiso.site-E8AFC5?style=for-the-badge&logo=vercel&logoColor=17121A&labelColor=17121A" alt="Portfolio" />
   </a>
-  <a href="YOUR_LINKEDIN_URL" target="_blank">
+  <a href="https://www.linkedin.com/in/kosisoamamchukwu/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-Kosiso-C58BA5?style=for-the-badge&logoColor=FFF0F5&labelColor=17121A" alt="LinkedIn" />
   </a>
   <a href="mailto:kosiamamchukwu@gmail.com">
