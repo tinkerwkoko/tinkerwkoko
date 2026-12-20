@@ -156,18 +156,18 @@ I lead product discovery and strategy, translate user and business problems into
 
 <div align="center">
 
-<!-- Stats & Streak Side-by-Side -->
+<!-- Stats & Streak Side-by-Side (Auto-updated via GitHub Actions) -->
 <p>
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=tinkerwkoko&show_icons=true&hide_border=true&bg_color=17121A&title_color=E8AFC5&text_color=F5E8EF&icon_color=D69AB4&ring_color=E8AFC5" alt="tinkerwkoko GitHub stats" />
-  <img width="49%" src="https://streak-stats.demolab.com?user=tinkerwkoko&hide_border=true&background=17121A&ring=E8AFC5&fire=D69AB4&currStreakLabel=E8AFC5&sideLabels=F5E8EF&dates=B99AAA&currStreakNum=FFF0F5&sideNums=FFF0F5" alt="tinkerwkoko GitHub contribution streak" />
+  <img width="49%" src="./assets/stats-card.svg" alt="tinkerwkoko GitHub stats" />
+  <img width="49%" src="./assets/streak-card.svg" alt="tinkerwkoko GitHub contribution streak" />
 </p>
 
-<!-- Contribution Activity Graph & Profile Overview (Pinkish Dark Plum — Omni Theme) -->
+<!-- Contribution Activity Graph & Profile Overview (Auto-updated via GitHub Actions) -->
 <p>
-  <img width="92%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=tinkerwkoko&theme=omni" alt="tinkerwkoko GitHub contribution activity" />
+  <img width="92%" src="./assets/activity-card.svg" alt="tinkerwkoko GitHub contribution activity" />
 </p>
 
-<!-- Most Used Languages (Pink & Shades of Pink) -->
+<!-- Most Used Languages (Pink & Shades of Pink — Auto-updated via GitHub Actions) -->
 <p>
   <img width="50%" src="./assets/top-langs-pink.svg" alt="tinkerwkoko most used languages" />
 </p>

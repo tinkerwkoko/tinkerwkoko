@@ -1,0 +1,49 @@
+name: Update Live GitHub Analytics Cards
+
+on:
+  schedule:
+    # Automatically refreshes all 4 analytics cards every 2 hours directly from GitHub's GraphQL API
+    - cron: "0 */2 * * *"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/stats-card.svg"
+      - "assets/streak-card.svg"
+      - "assets/activity-card.svg"
+      - "assets/top-langs-pink.svg"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch live GitHub stats & regenerate all 4 SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          GITHUB_USERNAME: tinkerwkoko
+        run: node scripts/update-stats.mjs
+
+      - name: Commit and push updated stats SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet assets/stats-card.svg assets/streak-card.svg assets/activity-card.svg assets/top-langs-pink.svg; then
+            git add assets/stats-card.svg assets/streak-card.svg assets/activity-card.svg assets/top-langs-pink.svg
+            git commit -m "chore: refresh live GitHub analytics"
+            git push
+          else
+            echo "All analytics cards are already up to date."
+          fi
