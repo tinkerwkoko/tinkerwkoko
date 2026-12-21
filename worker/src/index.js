@@ -15,12 +15,12 @@ const PALETTE = {
 
 const SVG_HEADERS = {
   "Content-Type": "image/svg+xml; charset=utf-8",
-  "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
+  "Cache-Control": "no-cache, max-age=0, must-revalidate",
   Pragma: "no-cache",
-  Expires: "0",
 };
 
-const INTERNAL_CACHE_TTL_SECONDS = 45;
+const FRESH_TTL_MS = 60 * 1000;
+const STALE_CACHE_SECONDS = 86400;
 
 export function escapeXml(str) {
   return String(str)
@@ -169,10 +169,24 @@ function computeRank({ commits, prs, issues, stars, followers }) {
 
 async function fetchLiveStats(username, token) {
   const now = new Date();
+  const currentYear = now.getUTCFullYear();
   const oneYearAgo = new Date(now);
-  oneYearAgo.setUTCFullYear(now.getUTCFullYear() - 1);
+  oneYearAgo.setUTCFullYear(currentYear - 1);
 
-  const baseQuery = `
+  // Fetch all years (2022..currentYear) in ONE single aliased GraphQL round-trip
+  // so cold latency stays well under GitHub Camo's ~4s timeout!
+  const startYear = 2022;
+  const yearAliases = [];
+  for (let yr = startYear; yr <= currentYear; yr++) {
+    yearAliases.push(`
+        y${yr}: contributionsCollection(from: "${yr}-01-01T00:00:00Z", to: "${yr}-12-31T23:59:59Z") {
+          contributionCalendar {
+            weeks { contributionDays { date contributionCount } }
+          }
+        }`);
+  }
+
+  const singleQuery = `
     query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
         name
@@ -200,19 +214,18 @@ async function fetchLiveStats(username, token) {
         contributionsCollection(from: $from, to: $to) {
           totalCommitContributions
           restrictedContributionsCount
-          contributionYears
           contributionCalendar {
             totalContributions
             weeks {
               contributionDays { date contributionCount }
             }
           }
-        }
+        }${yearAliases.join("")}
       }
     }
   `;
 
-  const data = await fetchGraphQL(token, baseQuery, {
+  const data = await fetchGraphQL(token, singleQuery, {
     login: username,
     from: oneYearAgo.toISOString(),
     to: now.toISOString(),
@@ -227,33 +240,8 @@ async function fetchLiveStats(username, token) {
       dayMap.set(d.date, d.contributionCount);
     }
   }
-
-  // Fetch all contribution years in parallel for exact lifetime total & longest streak
-  const yearQuery = `
-    query($login: String!, $from: DateTime!, $to: DateTime!) {
-      user(login: $login) {
-        contributionsCollection(from: $from, to: $to) {
-          contributionCalendar {
-            weeks { contributionDays { date contributionCount } }
-          }
-        }
-      }
-    }
-  `;
-
-  const years = u.contributionsCollection.contributionYears || [];
-  const yearResults = await Promise.all(
-    years.map((yr) =>
-      fetchGraphQL(token, yearQuery, {
-        login: username,
-        from: `${yr}-01-01T00:00:00Z`,
-        to: `${yr}-12-31T23:59:59Z`,
-      })
-    )
-  );
-
-  for (const yrData of yearResults) {
-    const weeks = yrData.user?.contributionsCollection?.contributionCalendar?.weeks || [];
+  for (let yr = startYear; yr <= currentYear; yr++) {
+    const weeks = u[`y${yr}`]?.contributionCalendar?.weeks || [];
     for (const w of weeks) {
       for (const d of w.contributionDays) {
         dayMap.set(d.date, d.contributionCount);
@@ -541,23 +529,38 @@ function renderErrorSvg(message) {
 `;
 }
 
-async function getStatsCached(username, token, ctx) {
-  const cache = caches.default;
-  const cacheKey = new Request(`https://internal-cache.local/stats/${encodeURIComponent(username)}`);
-  const cached = await cache.match(cacheKey);
-  if (cached) {
-    return cached.json();
-  }
-
+async function refreshAndStore(username, token, cache, cacheKey) {
   const stats = await fetchLiveStats(username, token);
   const toStore = new Response(JSON.stringify(stats), {
     headers: {
       "Content-Type": "application/json",
-      "Cache-Control": `public, max-age=${INTERNAL_CACHE_TTL_SECONDS}`,
+      "Cache-Control": `public, max-age=${STALE_CACHE_SECONDS}`,
     },
   });
-  ctx.waitUntil(cache.put(cacheKey, toStore));
+  await cache.put(cacheKey, toStore);
   return stats;
+}
+
+async function getStatsCached(username, token, ctx) {
+  const cache = caches.default;
+  const cacheKey = new Request(`https://internal-cache.local/stats/v2/${encodeURIComponent(username)}`);
+  const cached = await cache.match(cacheKey);
+
+  if (cached) {
+    const stats = await cached.json();
+    const ageMs = Date.now() - Date.parse(stats.fetchedAt || 0);
+    // Stale-while-revalidate: serve immediately (<50ms) and refresh in background if older than 60s
+    if (ageMs > FRESH_TTL_MS) {
+      ctx.waitUntil(
+        refreshAndStore(username, token, cache, cacheKey).catch((err) => {
+          console.error(JSON.stringify({ message: "background refresh failed", error: String(err) }));
+        })
+      );
+    }
+    return stats;
+  }
+
+  return refreshAndStore(username, token, cache, cacheKey);
 }
 
 export default {
